@@ -101,16 +101,22 @@ fn launch_uninstaller(command: &str, scope: SoftwareScope) -> OpsResult<()> {
         SoftwareScope::Machine => "runas",
         SoftwareScope::User => "open",
     };
-    let file = wide("cmd.exe");
+    let (exe, args) = split_command(command);
+    let file = wide(&exe);
     let verb = wide(verb);
-    let parameters = wide(&format!("/C {command}"));
+    let parameters = wide(&args);
+    let params_ptr = if args.is_empty() {
+        PCWSTR::null()
+    } else {
+        PCWSTR(parameters.as_ptr())
+    };
 
     let result = unsafe {
         ShellExecuteW(
             None,
             PCWSTR(verb.as_ptr()),
             PCWSTR(file.as_ptr()),
-            PCWSTR(parameters.as_ptr()),
+            params_ptr,
             PCWSTR::null(),
             SW_SHOWNORMAL,
         )
@@ -126,6 +132,34 @@ fn launch_uninstaller(command: &str, scope: SoftwareScope) -> OpsResult<()> {
         )));
     }
     Ok(())
+}
+
+/// Split a Windows registry `UninstallString` into `(executable, arguments)` so
+/// `ShellExecuteW` can launch it directly without flashing `cmd.exe`.
+fn split_command(command: &str) -> (String, String) {
+    let trimmed = command.trim();
+    if let Some(rest) = trimmed.strip_prefix('"') {
+        if let Some(end) = rest.find('"') {
+            let exe = rest[..end].trim().to_string();
+            let args = rest[end + 1..].trim().to_string();
+            return (exe, args);
+        }
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    if let Some(idx) = lower.find(".exe") {
+        let split_at = idx + 4;
+        let after = &trimmed[split_at..];
+        if after.is_empty() || after.starts_with(char::is_whitespace) {
+            return (
+                trimmed[..split_at].trim().to_string(),
+                after.trim().to_string(),
+            );
+        }
+    }
+    match trimmed.split_once(char::is_whitespace) {
+        Some((exe, args)) => (exe.trim().to_string(), args.trim().to_string()),
+        None => (trimmed.to_string(), String::new()),
+    }
 }
 
 fn wide(value: &str) -> Vec<u16> {
@@ -436,6 +470,28 @@ mod tests {
         assert_eq!(
             effective_kind("Intel(R) Graphics Software & Drivers", ""),
             SoftwareKind::Other
+        );
+    }
+
+    #[test]
+    fn splits_uninstall_commands_without_shell() {
+        assert_eq!(
+            super::split_command(r#""C:\Program Files\App\unins000.exe" /SILENT"#),
+            (
+                r"C:\Program Files\App\unins000.exe".to_string(),
+                "/SILENT".to_string()
+            )
+        );
+        assert_eq!(
+            super::split_command("MsiExec.exe /I{1234-5678}"),
+            ("MsiExec.exe".to_string(), "/I{1234-5678}".to_string())
+        );
+        assert_eq!(
+            super::split_command(r"C:\Program Files\My App\uninstall.exe /S"),
+            (
+                r"C:\Program Files\My App\uninstall.exe".to_string(),
+                "/S".to_string()
+            )
         );
     }
 }

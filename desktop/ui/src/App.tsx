@@ -53,6 +53,19 @@ function pageFromHash(): PageKey {
   return ALL_PAGES.includes(key) ? key : "overview";
 }
 
+function AppErrorBridge() {
+  const { message } = AntApp.useApp();
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (detail) message.error(detail);
+    };
+    window.addEventListener("opsdeck:error", handler);
+    return () => window.removeEventListener("opsdeck:error", handler);
+  }, [message]);
+  return null;
+}
+
 function initialDark(): boolean {
   if (typeof window === "undefined") return false;
   const override = new URLSearchParams(window.location.search).get("theme");
@@ -124,13 +137,13 @@ function App() {
     return () => window.clearInterval(timer);
   }, [refresh, refreshInterval]);
 
-  const elevate = async () => {
+  const elevate = useCallback(async () => {
     try {
       await relaunchAsAdmin();
     } catch (error) {
-      alert(String(error));
+      window.dispatchEvent(new CustomEvent("opsdeck:error", { detail: String(error) }));
     }
-  };
+  }, []);
 
   const pageMeta = useMemo(() => {
     const dict = translations[language] || translations["zh-CN"];
@@ -338,6 +351,7 @@ function App() {
     >
       <I18nProvider language={language} onLanguageChange={setLanguage}>
         <AntApp>
+          <AppErrorBridge />
           <div className="app-shell">
             <Sidebar
               page={page}

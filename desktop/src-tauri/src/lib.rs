@@ -17,9 +17,7 @@ use windows_sys::Win32::Foundation::{CloseHandle, GetLastError, ERROR_ALREADY_EX
 #[cfg(windows)]
 use windows_sys::Win32::System::Threading::CreateMutexW;
 #[cfg(windows)]
-use windows_sys::Win32::UI::WindowsAndMessaging::{
-    FindWindowW, SetForegroundWindow, ShowWindow, SW_RESTORE,
-};
+use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, SetForegroundWindow, ShowWindow};
 
 #[cfg(windows)]
 static INSTANCE_MUTEX: OnceLock<isize> = OnceLock::new();
@@ -204,10 +202,11 @@ pub fn run() {
             }
 
             if let Some(window) = app.get_webview_window("main") {
-                let app_handle = app.handle().clone();
+                let win = window.clone();
                 window.on_window_event(move |event| {
-                    if let WindowEvent::CloseRequested { .. } = event {
-                        app_handle.exit(0);
+                    if let WindowEvent::CloseRequested { api, .. } = event {
+                        api.prevent_close();
+                        let _ = win.hide();
                     }
                 });
             }

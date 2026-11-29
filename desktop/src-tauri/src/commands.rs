@@ -17,24 +17,33 @@ fn to_message(error: impl std::fmt::Display) -> String {
 }
 
 #[tauri::command]
-pub fn system_snapshot(state: State<'_, AppState>) -> Result<SystemSnapshot, String> {
-    state.service.snapshot().map_err(to_message)
+pub async fn system_snapshot(state: State<'_, AppState>) -> Result<SystemSnapshot, String> {
+    let service = state.service.clone();
+    tauri::async_runtime::spawn_blocking(move || service.snapshot())
+        .await
+        .map_err(to_message)?
+        .map_err(to_message)
 }
 
 #[tauri::command]
-pub fn process_list(state: State<'_, AppState>) -> Result<Vec<ProcessInfo>, String> {
-    state.service.list_processes().map_err(to_message)
+pub async fn process_list(state: State<'_, AppState>) -> Result<Vec<ProcessInfo>, String> {
+    let service = state.service.clone();
+    tauri::async_runtime::spawn_blocking(move || service.list_processes())
+        .await
+        .map_err(to_message)?
+        .map_err(to_message)
 }
 
 #[tauri::command]
-pub fn process_kill(
+pub async fn process_kill(
     state: State<'_, AppState>,
     pid: u32,
     force: Option<bool>,
 ) -> Result<(), String> {
-    state
-        .service
-        .kill_process(pid, force.unwrap_or(false))
+    let service = state.service.clone();
+    tauri::async_runtime::spawn_blocking(move || service.kill_process(pid, force.unwrap_or(false)))
+        .await
+        .map_err(to_message)?
         .map_err(to_message)
 }
 

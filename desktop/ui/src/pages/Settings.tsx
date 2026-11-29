@@ -13,7 +13,7 @@ import {
 } from "@ant-design/icons";
 import { Button, Descriptions, Radio, Switch, Tag, Timeline } from "antd";
 import type { AppInfo, SystemSnapshot, UpdateCheck } from "../types";
-import { updateCheck } from "../api";
+import { openExternalUrl, updateCheck } from "../api";
 import { formatBytes, formatUptime } from "../format";
 import { useI18n, type Language } from "../i18n";
 
@@ -146,8 +146,8 @@ export default function SettingsPage({
             <Descriptions.Item label={t("settings.productName")}>
               {info?.name ?? (language === "zh-CN" ? "青衫工具箱" : "Qingshan Toolbox")}
             </Descriptions.Item>
-            <Descriptions.Item label={t("settings.appVersion")}>{info?.version ?? "1.1.1"}</Descriptions.Item>
-            <Descriptions.Item label={t("settings.coreVersion")}>{info?.coreVersion ?? "1.1.1"}</Descriptions.Item>
+            <Descriptions.Item label={t("settings.appVersion")}>{info?.version ?? "1.1.2"}</Descriptions.Item>
+            <Descriptions.Item label={t("settings.coreVersion")}>{info?.coreVersion ?? "1.1.2"}</Descriptions.Item>
             <Descriptions.Item label={t("settings.buildType")}>
               <Tag bordered={false}>{info?.buildProfile ?? "release"}</Tag>
             </Descriptions.Item>
@@ -248,7 +248,7 @@ export default function SettingsPage({
               <h3>{t("settings.versionUpdate")}</h3>
               <p>{t("settings.versionUpdateDesc")}</p>
             </div>
-            <Tag bordered={false}>{info?.version ?? "1.1.1"}</Tag>
+            <Tag bordered={false}>{info?.version ?? "1.1.2"}</Tag>
           </div>
           <div className="update-row">
             <div>
@@ -267,9 +267,20 @@ export default function SettingsPage({
                   : t("settings.updateNoticeWait")}
               </p>
             </div>
-            <Button icon={<ReloadOutlined />} loading={checking} onClick={handleCheckUpdate}>
-              {t("settings.checkUpdate")}
-            </Button>
+            <div style={{ display: "flex", gap: 8 }}>
+              {update?.available && update.releaseUrl ? (
+                <Button
+                  type="primary"
+                  icon={<ExportOutlined />}
+                  onClick={() => void openExternalUrl(update.releaseUrl!)}
+                >
+                  {language === "en-US" ? "Download" : "前往下载"}
+                </Button>
+              ) : null}
+              <Button icon={<ReloadOutlined />} loading={checking} onClick={handleCheckUpdate}>
+                {t("settings.checkUpdate")}
+              </Button>
+            </div>
           </div>
           {updateError ? <div className="diagnostics-error">{updateError}</div> : null}
         </section>

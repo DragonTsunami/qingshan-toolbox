@@ -127,12 +127,28 @@ fn targets() -> Vec<KnownTarget> {
             note: "仅清理默认配置的缓存目录，不涉及历史记录与密码。",
         },
         KnownTarget {
+            id: "edge-code-cache",
+            name: "Edge 代码缓存",
+            path: local.join(r"Microsoft\Edge\User Data\Default\Code Cache"),
+            category: CleanupCategory::Browser,
+            requires_admin: false,
+            note: "清理 Edge 编译后的脚本与 WebAssembly 缓存。",
+        },
+        KnownTarget {
             id: "chrome-cache",
             name: "Chrome 浏览器缓存",
             path: local.join(r"Google\Chrome\User Data\Default\Cache"),
             category: CleanupCategory::Browser,
             requires_admin: false,
             note: "仅清理默认配置的缓存目录，不涉及历史记录与密码。",
+        },
+        KnownTarget {
+            id: "chrome-code-cache",
+            name: "Chrome 代码缓存",
+            path: local.join(r"Google\Chrome\User Data\Default\Code Cache"),
+            category: CleanupCategory::Browser,
+            requires_admin: false,
+            note: "清理 Chrome 编译后的脚本与 WebAssembly 缓存。",
         },
         KnownTarget {
             id: "crash-dumps",
@@ -242,27 +258,15 @@ fn clean_directory(target: &KnownTarget) -> OpsResult<CleanupOutcome> {
         return Err(OpsError::Platform("清理目录是符号链接，已拒绝".into()));
     }
 
-    let (freed_bytes, removed_files) = directory_size(&target.path);
+    let mut freed_bytes = 0u64;
+    let mut removed_files = 0u64;
     let mut errors = Vec::new();
-    let entries = std::fs::read_dir(&target.path)
-        .map_err(|error| OpsError::Platform(format!("无法读取目录: {error}")))?;
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let Ok(metadata) = std::fs::symlink_metadata(&path) else {
-            continue;
-        };
-        if metadata.file_type().is_symlink() {
-            continue;
-        }
-        let result = if metadata.is_dir() {
-            std::fs::remove_dir_all(&path)
-        } else {
-            std::fs::remove_file(&path)
-        };
-        if let Err(error) = result {
-            errors.push(format!("{}: {error}", path.display()));
-        }
-    }
+    remove_dir_contents(
+        &target.path,
+        &mut freed_bytes,
+        &mut removed_files,
+        &mut errors,
+    )?;
 
     Ok(CleanupOutcome {
         id: target.id.into(),
@@ -271,6 +275,52 @@ fn clean_directory(target: &KnownTarget) -> OpsResult<CleanupOutcome> {
         removed_files,
         errors,
     })
+}
+
+fn remove_dir_contents(
+    dir: &Path,
+    freed_bytes: &mut u64,
+    removed_files: &mut u64,
+    errors: &mut Vec<String>,
+) -> OpsResult<()> {
+    let entries = std::fs::read_dir(dir)
+        .map_err(|error| OpsError::Platform(format!("无法读取目录 {}: {error}", dir.display())))?;
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let Ok(metadata) = std::fs::symlink_metadata(&path) else {
+            continue;
+        };
+        if metadata.file_type().is_symlink() {
+            continue;
+        }
+        if metadata.is_dir() {
+            if let Err(error) = remove_dir_contents(&path, freed_bytes, removed_files, errors) {
+                errors.push(error.to_string());
+                continue;
+            }
+            if let Err(error) = std::fs::remove_dir(&path) {
+                // Only report directory removal failure if it isn't caused by locked inner files already reported.
+                if std::fs::read_dir(&path)
+                    .map(|mut it| it.next().is_none())
+                    .unwrap_or(false)
+                {
+                    errors.push(format!("{}: {error}", path.display()));
+                }
+            }
+        } else {
+            let size = metadata.len();
+            match std::fs::remove_file(&path) {
+                Ok(()) => {
+                    *freed_bytes = freed_bytes.saturating_add(size);
+                    *removed_files += 1;
+                }
+                Err(error) => {
+                    errors.push(format!("{}: {error}", path.display()));
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 fn recycle_bin_size() -> OpsResult<(u64, u64)> {
