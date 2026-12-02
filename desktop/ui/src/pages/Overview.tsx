@@ -1,5 +1,7 @@
-import { ArrowRightOutlined, CloudServerOutlined, DashboardOutlined } from "@ant-design/icons";
+import { useState } from "react";
+import { ArrowRightOutlined, CloudServerOutlined, DashboardOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
 import { Button, Progress, Skeleton, Tag, Tooltip } from "antd";
+import FullScanModal from "../components/FullScanModal";
 import type { PageKey, SystemSnapshot } from "../types";
 import { formatBytes, formatUptime, ratio } from "../format";
 import { useI18n } from "../i18n";
@@ -19,6 +21,7 @@ function usageColor(value: number): string {
 
 export default function OverviewPage({ snapshot, onNavigate, onRefresh, refreshing }: OverviewProps) {
   const { t, language } = useI18n();
+  const [scanOpen, setScanOpen] = useState(false);
 
   if (!snapshot) {
     return (
@@ -84,15 +87,24 @@ export default function OverviewPage({ snapshot, onNavigate, onRefresh, refreshi
             <span className="ring-label">{t("CPU 负载")}</span>
           </div>
           <div className="hero-actions">
+            <Button
+              type="primary"
+              icon={<SafetyCertificateOutlined />}
+              onClick={() => setScanOpen(true)}
+            >
+              {language === "en-US" ? "One-Click Host Scan" : "一键全盘扫描"}
+            </Button>
             <Button icon={<DashboardOutlined />} onClick={onRefresh} loading={refreshing}>
               {t("刷新指标")}
             </Button>
-            <Button type="primary" icon={<ArrowRightOutlined />} onClick={() => onNavigate("processes")}>
+            <Button icon={<ArrowRightOutlined />} onClick={() => onNavigate("processes")}>
               {t("进入进程")}
             </Button>
           </div>
         </div>
       </section>
+
+      <FullScanModal open={scanOpen} onClose={() => setScanOpen(false)} onNavigate={onNavigate} />
 
       <div className="metric-row">
         <article className="metric-card">

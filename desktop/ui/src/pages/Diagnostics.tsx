@@ -25,6 +25,7 @@ import {
 } from "../api";
 import { formatBytes, formatUptime } from "../format";
 import { useI18n, type Language } from "../i18n";
+import FullScanModal from "../components/FullScanModal";
 import type {
   QuickAction,
   SystemDiagnostics,
@@ -127,6 +128,7 @@ export default function DiagnosticsPage({ snapshot }: DiagnosticsPageProps) {
   const [error, setError] = useState("");
   const [busyAction, setBusyAction] = useState("");
   const [exporting, setExporting] = useState(false);
+  const [scanOpen, setScanOpen] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -197,6 +199,13 @@ export default function DiagnosticsPage({ snapshot }: DiagnosticsPageProps) {
           </div>
           <div className="panel-actions">
             <Button
+              type="primary"
+              icon={<SafetyCertificateOutlined />}
+              onClick={() => setScanOpen(true)}
+            >
+              {language === "en-US" ? "One-Click Host Scan" : "一键全盘扫描"}
+            </Button>
+            <Button
               icon={<DownloadOutlined />}
               onClick={() => void exportReport()}
               loading={exporting}
@@ -205,7 +214,6 @@ export default function DiagnosticsPage({ snapshot }: DiagnosticsPageProps) {
               {t("导出报告")}
             </Button>
             <Button
-              type="primary"
               icon={<ReloadOutlined />}
               onClick={() => void load()}
               loading={loading}
@@ -385,6 +393,8 @@ export default function DiagnosticsPage({ snapshot }: DiagnosticsPageProps) {
         </div>
         <pre className="diag-preview">{report || t("等待采集数据…")}</pre>
       </section>
+
+      <FullScanModal open={scanOpen} onClose={() => setScanOpen(false)} />
     </div>
   );
 }
