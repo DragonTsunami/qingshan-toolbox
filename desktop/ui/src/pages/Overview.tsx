@@ -87,31 +87,44 @@ export default function OverviewPage({ snapshot, onNavigate, onRefresh, refreshi
             <span className="ring-label">{t("CPU 负载")}</span>
           </div>
           <div className="hero-actions">
-            <Button
-              type="primary"
-              size="large"
-              icon={<SafetyCertificateOutlined style={{ fontSize: 18 }} />}
-              onClick={() => setScanOpen(true)}
-              style={{
-                height: 48,
-                minWidth: 168,
-                padding: "0 24px",
-                fontSize: 16,
-                fontWeight: 600,
-                borderRadius: 12,
-                boxShadow: "0 6px 18px rgba(65, 118, 230, 0.35)",
-              }}
-            >
-              {language === "en-US" ? "One-Click Scan" : "一键扫描"}
-            </Button>
             <Button icon={<DashboardOutlined />} onClick={onRefresh} loading={refreshing}>
               {t("刷新指标")}
             </Button>
-            <Button icon={<ArrowRightOutlined />} onClick={() => onNavigate("processes")}>
+            <Button type="primary" icon={<ArrowRightOutlined />} onClick={() => onNavigate("processes")}>
               {t("进入进程")}
             </Button>
           </div>
         </div>
+      </section>
+
+      <section className="panel overview-scan-banner">
+        <div className="overview-scan-info">
+          <div className="overview-scan-title">
+            <SafetyCertificateOutlined className="overview-scan-icon" />
+            <h3>
+              {language === "en-US"
+                ? "PC Troubleshooting · One-Click Host Scan"
+                : "电脑异常自查 · 一键全盘扫描"}
+            </h3>
+            <Tag color="blue" bordered={false}>
+              {language === "en-US" ? "Auto-Export & Support Guide" : "自动导出报告 · 求助指引"}
+            </Tag>
+          </div>
+          <p className="overview-scan-desc">
+            {language === "en-US"
+              ? "Experiencing no internet, lag, or errors? Scan host resources, network cables/adapters, disks, core services, and error logs in one click. Automatically exports a diagnostic file for online help or IT support."
+              : "遇到没网（如网线断开）、卡顿或软件报错时，点击右侧按钮整体扫描主机软硬件、网络链路、核心服务与异常日志，扫描后将自动导出诊断报告文件并指引您前往网上求助或联系专门的运维人员。"}
+          </p>
+        </div>
+        <Button
+          type="primary"
+          size="large"
+          icon={<SafetyCertificateOutlined style={{ fontSize: 18 }} />}
+          onClick={() => setScanOpen(true)}
+          className="overview-scan-btn"
+        >
+          {language === "en-US" ? "One-Click Scan" : "一键扫描"}
+        </Button>
       </section>
 
       <FullScanModal open={scanOpen} onClose={() => setScanOpen(false)} onNavigate={onNavigate} />

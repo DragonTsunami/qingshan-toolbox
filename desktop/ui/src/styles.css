@@ -621,6 +621,64 @@ a {
   gap: 8px;
 }
 
+.overview-scan-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(65, 118, 230, 0.22);
+  background: linear-gradient(135deg, rgba(65, 118, 230, 0.08) 0%, rgba(65, 118, 230, 0.02) 100%);
+}
+
+[data-theme="dark"] .overview-scan-banner {
+  border-color: rgba(122, 170, 255, 0.24);
+  background: linear-gradient(135deg, rgba(122, 170, 255, 0.12) 0%, rgba(122, 170, 255, 0.03) 100%);
+}
+
+.overview-scan-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.overview-scan-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.overview-scan-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.overview-scan-icon {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.overview-scan-desc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.overview-scan-btn {
+  flex-shrink: 0;
+  height: 48px !important;
+  min-width: 168px;
+  padding: 0 28px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(65, 118, 230, 0.32);
+}
+
 /* ---------- Metric cards ---------- */
 
 .metric-row {
