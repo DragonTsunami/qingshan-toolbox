@@ -79,6 +79,7 @@ try {
 
     if ($Release) {
         $dist = Join-Path $root 'QingshanToolbox'
+        if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
         New-Item -ItemType Directory -Force -Path $dist | Out-Null
         $stagedExe = Join-Path $dist 'QingshanToolbox.exe'
         Copy-Item $builtExe $stagedExe -Force

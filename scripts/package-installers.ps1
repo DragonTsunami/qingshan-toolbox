@@ -13,7 +13,11 @@ function Build-Installer($dir, $sourceDir, $outputName) {
     $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     $wpf = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF'
     $outDir = Join-Path $dir '输出'
-    if (!(Test-Path $outDir)) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
+    if (Test-Path $outDir) {
+        Get-ChildItem -Path $outDir -Filter '*.exe' -ErrorAction SilentlyContinue | Remove-Item -Force
+    } else {
+        New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+    }
     
     $tempZip = Join-Path $dir 'temp_payload.zip'
     $stubExe = Join-Path $dir 'installer_stub.exe'
