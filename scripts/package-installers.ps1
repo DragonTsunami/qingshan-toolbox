@@ -1,4 +1,4 @@
-﻿$src = 'R:\QingshanToolbox'
+﻿$src = Join-Path (Resolve-Path (Join-Path $PSScriptRoot '..')).Path 'QingshanToolbox'
 $dest1 = 'D:\青衫工具箱'
 $dest2 = 'D:\Archive\安装包\青衫工具箱_方案二_双栏工坊\QingshanToolbox'
 $dest3 = 'D:\Archive\安装包\青衫工具箱_方案三_极光流体\demo'
