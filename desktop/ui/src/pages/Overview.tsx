@@ -92,7 +92,7 @@ export default function OverviewPage({ snapshot, onNavigate, onRefresh, refreshi
               icon={<SafetyCertificateOutlined />}
               onClick={() => setScanOpen(true)}
             >
-              {language === "en-US" ? "One-Click Host Scan" : "一键全盘扫描"}
+              {language === "en-US" ? "One-Click Scan" : "一键扫描"}
             </Button>
             <Button icon={<DashboardOutlined />} onClick={onRefresh} loading={refreshing}>
               {t("刷新指标")}
