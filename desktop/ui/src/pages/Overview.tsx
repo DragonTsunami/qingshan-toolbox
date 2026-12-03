@@ -89,8 +89,18 @@ export default function OverviewPage({ snapshot, onNavigate, onRefresh, refreshi
           <div className="hero-actions">
             <Button
               type="primary"
-              icon={<SafetyCertificateOutlined />}
+              size="large"
+              icon={<SafetyCertificateOutlined style={{ fontSize: 18 }} />}
               onClick={() => setScanOpen(true)}
+              style={{
+                height: 48,
+                minWidth: 168,
+                padding: "0 24px",
+                fontSize: 16,
+                fontWeight: 600,
+                borderRadius: 12,
+                boxShadow: "0 6px 18px rgba(65, 118, 230, 0.35)",
+              }}
             >
               {language === "en-US" ? "One-Click Scan" : "一键扫描"}
             </Button>
