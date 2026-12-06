@@ -51,21 +51,9 @@
 
 ## 三、软件界面预览
 
-![青衫工具箱 概览](docs/images/overview.png)
+![青衫工具箱 中文界面概览](docs/images/overview.png)
 
-![深色主题 概览](docs/images/overview-dark.png)
-
-![健康诊断：电池、磁盘 SMART、显卡与快速修复](docs/images/diagnostics.png)
-
-![日志中心：最近 3 天事件检索、导出与管理员清空](docs/images/logs-page.png)
-
-![磁盘清理：白名单扫描与安全释放](docs/images/cleanup-page.png)
-
-![启动项与计划任务](docs/images/startup-page.png)
-
-![软件清单：软件、驱动、运行库、其他](docs/images/software-page.png)
-
-更多截图：[进程管理](docs/images/processes.png) · [服务管理](docs/images/services.png) · [网络诊断](docs/images/network.png) · [插件管理](docs/images/plugins-page.png) · [设置](docs/images/settings.png)
+![Qingshan Toolbox English UI Overview](docs/images/overview-en.png)
 
 ---
 
