@@ -16,9 +16,9 @@
 
 | 下载方式 | 适用人群 | 下载文件 | 使用说明 |
 | --- | --- | --- | --- |
-| **一键安装版（推荐）** | 所有普通用户 | [`QingshanToolbox-Scheme2-Setup-v1.1.2.exe`](https://github.com/DragonTsunami/qingshan-toolbox/releases/download/v1.1.2/QingshanToolbox-Scheme2-Setup-v1.1.2.exe) | 下载后直接双击安装，自动创建桌面快捷方式 |
-| **极光风格安装版** | 喜欢极简安装界面用户 | [`QingshanToolbox-Scheme3-Setup-v1.1.2.exe`](https://github.com/DragonTsunami/qingshan-toolbox/releases/download/v1.1.2/QingshanToolbox-Scheme3-Setup-v1.1.2.exe) | 同上，安装引导界面不同 |
-| **绿色免安装版** | 运维人员 / U 盘随身携带 | [`QingshanToolbox-v1.1.2-win-x64.zip`](https://github.com/DragonTsunami/qingshan-toolbox/releases/download/v1.1.2/QingshanToolbox-v1.1.2-win-x64.zip) | 解压到任意文件夹后，双击 `QingshanToolbox.exe` 即可运行 |
+| **一键安装版（推荐）** | 所有普通用户 | [`QingshanToolbox-Scheme2-Setup-v1.1.3.exe`](https://github.com/DragonTsunami/qingshan-toolbox/releases/download/v1.1.3/QingshanToolbox-Scheme2-Setup-v1.1.3.exe) | 下载后直接双击安装，自动创建桌面快捷方式 |
+| **极光风格安装版** | 喜欢极简安装界面用户 | [`QingshanToolbox-Scheme3-Setup-v1.1.3.exe`](https://github.com/DragonTsunami/qingshan-toolbox/releases/download/v1.1.3/QingshanToolbox-Scheme3-Setup-v1.1.3.exe) | 同上，安装引导界面不同 |
+| **绿色免安装版** | 运维人员 / U 盘随身携带 | [`QingshanToolbox-v1.1.3-win-x64.zip`](https://github.com/DragonTsunami/qingshan-toolbox/releases/download/v1.1.3/QingshanToolbox-v1.1.3-win-x64.zip) | 解压到任意文件夹后，双击 `QingshanToolbox.exe` 即可运行 |
 
 > **⚠️ 重要提示**：请勿单独只下载裸露的 `QingshanToolbox.exe`（单独运行缺少同目录下的 `WebView2Loader.dll` 会无法启动）。普通用户请直接下载上面的 **安装版** 或 **绿色压缩包**。
 

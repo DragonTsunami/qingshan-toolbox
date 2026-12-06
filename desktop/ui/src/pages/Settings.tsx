@@ -146,8 +146,8 @@ export default function SettingsPage({
             <Descriptions.Item label={t("settings.productName")}>
               {info?.name ?? (language === "zh-CN" ? "青衫工具箱" : "Qingshan Toolbox")}
             </Descriptions.Item>
-            <Descriptions.Item label={t("settings.appVersion")}>{info?.version ?? "1.1.2"}</Descriptions.Item>
-            <Descriptions.Item label={t("settings.coreVersion")}>{info?.coreVersion ?? "1.1.2"}</Descriptions.Item>
+            <Descriptions.Item label={t("settings.appVersion")}>{info?.version ?? "1.1.3"}</Descriptions.Item>
+            <Descriptions.Item label={t("settings.coreVersion")}>{info?.coreVersion ?? "1.1.3"}</Descriptions.Item>
             <Descriptions.Item label={t("settings.buildType")}>
               <Tag bordered={false}>{info?.buildProfile ?? "release"}</Tag>
             </Descriptions.Item>
@@ -248,7 +248,7 @@ export default function SettingsPage({
               <h3>{t("settings.versionUpdate")}</h3>
               <p>{t("settings.versionUpdateDesc")}</p>
             </div>
-            <Tag bordered={false}>{info?.version ?? "1.1.2"}</Tag>
+            <Tag bordered={false}>{info?.version ?? "1.1.3"}</Tag>
           </div>
           <div className="update-row">
             <div>
